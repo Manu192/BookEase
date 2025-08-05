@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | BookEase</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <style>
+        .hero-section {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('./image/cancun-1228131_1280.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 350px;
+        }
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+        .service-card {
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #0d6efd;
+        }
+        .benefit-item {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+        .benefit-item:before {
+            content: "\F26E";
+            font-family: "bootstrap-icons";
+            position: absolute;
+            left: 0;
+            color: #0d6efd;
+        }
+        .feature-box {
+            padding: 2rem;
+            border-radius: 10px;
+            height: 100%;
+            background-color: #f8f9fa;
+        }
+        .testimonial-card {
+            border-left: 4px solid #0d6efd;
+            padding-left: 1.5rem;
+        }
+        .partner-logo {
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        .partner-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: #0d6efd;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">BookEase</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="stays.html">Stays</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./flights.html">Flights</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="./contact.html">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="register.html"><button class="btn btn-outline-light me-2">Register</button></a>
+                    <a href="./signu.html"><button class="btn btn-light">Sign In</button></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section d-flex align-items-center">
+        <div class="container text-center text-white">
+            <h1 class="display-4 fw-bold mb-3">Our Comprehensive Services</h1>
+            <p class="lead">Everything you need for a perfect trip in one place</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">What We Offer</h2>
+                <p class="lead text-muted">Discover the range of services that make BookEase your perfect travel partner</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Service 1 -->
+                <div class="col-md-4">
+                    <div class="service-card card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="bi bi-building"></i>
+                            </div>
+                            <h4 class="card-title">Hotel Bookings</h4>
+                            <p class="card-text">
+                                Access to over 2 million properties worldwide, from budget hostels to luxury resorts, with exclusive member discounts.
+                            </p>
+                            <ul class="text-start mt-3 ps-0 list-unstyled">
+                                <li class="benefit-item">Best price guarantee</li>
+                                <li class="benefit-item">Free cancellation options</li>
+                                <li class="benefit-item">Verified reviews</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="col-md-4">
+                    <div class="service-card card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="bi bi-airplane"></i>
+                            </div>
+                            <h4 class="card-title">Flight Reservations</h4>
+                            <p class="card-text">
+                                Compare prices from 500+ airlines to find the best deals on domestic and international flights.
+                            </p>
+                            <ul class="text-start mt-3 ps-0 list-unstyled">
+                                <li class="benefit-item">Price alerts</li>
+                                <li class="benefit-item">Flexible date search</li>
+                                <li class="benefit-item">24/7 customer support</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="col-md-4">
+                    <div class="service-card card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="bi bi-car-front"></i>
+                            </div>
+                            <h4 class="card-title">Car Rentals</h4>
+                            <p class="card-text">
+                                Book vehicles from trusted rental companies at competitive rates with all-inclusive pricing.
+                            </p>
+                            <ul class="text-start mt-3 ps-0 list-unstyled">
+                                <li class="benefit-item">No hidden fees</li>
+                                <li class="benefit-item">Free cancellation</li>
+                                <li class="benefit-item">Unlimited mileage options</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="col-md-4">
+                    <div class="service-card card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="bi bi-ticket-perforated"></i>
+                            </div>
+                            <h4 class="card-title">Attractions & Activities</h4>
+                            <p class="card-text">
+                                Skip-the-line tickets and unique experiences curated by local experts.
+                            </p>
+                            <ul class="text-start mt-3 ps-0 list-unstyled">
+                                <li class="benefit-item">Mobile tickets</li>
+                                <li class="benefit-item">Last-minute availability</li>
+                                <li class="benefit-item">Exclusive tours</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="col-md-4">
+                    <div class="service-card card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="bi bi-umbrella"></i>
+                            </div>
+                            <h4 class="card-title">Travel Insurance</h4>
+                            <p class="card-text">
+                                Comprehensive coverage options for medical emergencies, trip cancellations, and lost luggage.
+                            </p>
+                            <ul class="text-start mt-3 ps-0 list-unstyled">
+                                <li class="benefit-item">24/7 emergency assistance</li>
+                                <li class="benefit-item">Customizable plans</li>
+                                <li class="benefit-item">Instant policy delivery</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="col-md-4">
+                    <div class="service-card card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="bi bi-headset"></i>
+                            </div>
+                            <h4 class="card-title">Concierge Service</h4>
+                            <p class="card-text">
+                                Personalized travel planning and on-trip assistance from our global team of experts.
+                            </p>
+                            <ul class="text-start mt-3 ps-0 list-unstyled">
+                                <li class="benefit-item">Restaurant reservations</li>
+                                <li class="benefit-item">Transport arrangements</li>
+                                <li class="benefit-item">Special requests</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">How BookEase Works</h2>
+                <p class="lead text-muted">Simple steps to plan your perfect trip</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="feature-box">
+                        <h4><span class="step-number">1</span> Search</h4>
+                        <p>Enter your destination, dates, and preferences to see available options.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-box">
+                        <h4><span class="step-number">2</span> Compare</h4>
+                        <p>View prices, amenities, and reviews across multiple providers.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-box">
+                        <h4><span class="step-number">3</span> Book</h4>
+                        <p>Secure your booking with our easy payment options.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-box">
+                        <h4><span class="step-number">4</span> Travel</h4>
+                        <p>Receive confirmations and enjoy your trip with 24/7 support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">What Our Customers Say</h2>
+                <p class="lead text-muted">Trusted by millions of travelers worldwide</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" class="rounded-circle me-3" width="60" alt="User">
+                            <div>
+                                <h5 class="mb-0">Sarah Johnson</h5>
+                                <div class="text-warning">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mb-0">"BookEase made planning our family vacation so easy. The hotel recommendations were perfect and we saved over $300 using their price match guarantee!"</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" class="rounded-circle me-3" width="60" alt="User">
+                            <div>
+                                <h5 class="mb-0">Michael Chen</h5>
+                                <div class="text-warning">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mb-0">"I use BookEase for all my business travel. The mobile app is fantastic and their customer service resolved a last-minute change within minutes."</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" class="rounded-circle me-3" width="60" alt="User">
+                            <div>
+                                <h5 class="mb-0">Emma Rodriguez</h5>
+                                <div class="text-warning">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-half"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mb-0">"The curated activities and tours we booked through BookEase were the highlight of our European trip. Much better than what we found on our own!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Our Trusted Partners</h2>
+                <p class="lead text-muted">Working with the best in the travel industry</p>
+            </div>
+            
+            <div class="row align-items-center">
+                <div class="col-6 col-md-2 mb-4">
+                    <img src="https://via.placeholder.com/150x60?text=Hotel+Chain" class="img-fluid partner-logo" alt="Partner">
+                </div>
+                <div class="col-6 col-md-2 mb-4">
+                    <img src="https://via.placeholder.com/150x60?text=Airline" class="img-fluid partner-logo" alt="Partner">
+                </div>
+                <div class="col-6 col-md-2 mb-4">
+                    <img src="https://via.placeholder.com/150x60?text=Rental+Co" class="img-fluid partner-logo" alt="Partner">
+                </div>
+                <div class="col-6 col-md-2 mb-4">
+                    <img src="https://via.placeholder.com/150x60?text=Tour+Company" class="img-fluid partner-logo" alt="Partner">
+                </div>
+                <div class="col-6 col-md-2 mb-4">
+                    <img src="https://via.placeholder.com/150x60?text=Insurance" class="img-fluid partner-logo" alt="Partner">
+                </div>
+                <div class="col-6 col-md-2 mb-4">
+                    <img src="https://via.placeholder.com/150x60?text=Cruise+Line" class="img-fluid partner-logo" alt="Partner">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-3">Ready to Plan Your Next Adventure?</h2>
+            <p class="lead mb-4">Join millions of travelers who trust BookEase for their travel needs</p>
+            <a href="register.html" class="btn btn-light btn-lg px-4 me-2">Sign Up Free</a>
+            <a href="stays.html" class="btn btn-outline-light btn-lg px-4">Browse Stays</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-dark text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5>BookEase</h5>
+                    <p>Find your perfect stay at the best prices.</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Company</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">About Us</a></li>
+                        <li><a href="#" class="text-white">Careers</a></li>
+                        <li><a href="#" class="text-white">Press</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Help Center</a></li>
+                        <li><a href="#" class="text-white">Contact Us</a></li>
+                        <li><a href="#" class="text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Follow Us</h5>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-2"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-2"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white me-2"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="text-center">
+                <p class="mb-0">© 2023 BookEase. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

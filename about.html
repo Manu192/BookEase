@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Bookins Flight Booking</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+    }
+    .hero-section {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                  url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1473&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 100px 0;
+    }
+    .mission-card {
+      border-left: 5px solid #0d6efd;
+      transition: transform 0.3s;
+    }
+    .mission-card:hover {
+      transform: translateY(-5px);
+    }
+    .team-member {
+      transition: all 0.3s;
+    }
+    .team-member:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .stat-item {
+      border-radius: 10px;
+      transition: all 0.3s;
+    }
+    .stat-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .timeline {
+      position: relative;
+      padding-left: 50px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #0d6efd;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 30px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -38px;
+      top: 5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0d6efd;
+      border: 3px solid white;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="fas fa-plane me-2"></i>BookEase
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="about.html"><i class="fas fa-info-circle me-1"></i> About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./services.html"><i class="fas fa-heart me-1"></i> Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./contact.html"><i class="fas fa-user-circle me-1"></i> Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section text-center">
+    <div class="container">
+      <h1 class="display-4 fw-bold mb-4">About BooEase</h1>
+      <p class="lead mb-5">Your trusted partner in air travel, connecting you to destinations worldwide with ease and comfort.</p>
+      <a href="flights.html" class="btn btn-light btn-lg px-4 me-2">
+        <i class="fas fa-plane me-2"></i>Book a Flight 
+      </a>
+      <a href="./contact.html" class="btn btn-outline-light btn-lg px-4">
+        <i class="fas fa-envelope me-2" ></i>Contact Us
+      </a>
+    </div>
+  </section>
+
+  <!-- Our Story -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <h2 class="fw-bold mb-4">Our Story</h2>
+          <p class="lead">Founded in 2015, BookEase began with a simple mission: to make air travel more accessible and affordable for everyone.</p>
+          <p>What started as a small startup in Mumbai has grown into one of India's leading online travel agencies. Our team of travel enthusiasts and technology experts work tirelessly to provide you with the best flight booking experience.</p>
+          <p>We've helped over 2 million customers find their perfect flights, saving them time and money while ensuring a seamless booking process.</p>
+          <a href="#" class="btn btn-primary mt-3">Learn More About Our Journey</a>
+        </div>
+        <div class="col-lg-6">
+          <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Our team working" class="img-fluid rounded-3 shadow">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission and Values -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-5">Our Mission & Values</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="mission-card card h-100 p-4">
+            <div class="card-body">
+              <div class="text-primary mb-3">
+                <i class="fas fa-bullseye fa-2x"></i>
+              </div>
+              <h4 class="card-title">Our Mission</h4>
+              <p class="card-text">To revolutionize air travel booking by providing transparent pricing, exceptional service, and innovative technology that makes travel planning effortless.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mission-card card h-100 p-4">
+            <div class="card-body">
+              <div class="text-primary mb-3">
+                <i class="fas fa-eye fa-2x"></i>
+              </div>
+              <h4 class="card-title">Our Vision</h4>
+              <p class="card-text">To become the most trusted and customer-centric flight booking platform in the world, connecting people and cultures through seamless travel experiences.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mission-card card h-100 p-4">
+            <div class="card-body">
+              <div class="text-primary mb-3">
+                <i class="fas fa-heart fa-2x"></i>
+              </div>
+              <h4 class="card-title">Our Values</h4>
+              <ul class="ps-3">
+                <li>Customer First</li>
+                <li>Transparency</li>
+                <li>Innovation</li>
+                <li>Integrity</li>
+                <li>Passion for Travel</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-5">BookEase by the Numbers</h2>
+      <div class="row g-4 text-center">
+        <div class="col-md-3">
+          <div class="stat-item p-4 bg-primary text-white rounded-3">
+            <h3 class="display-4 fw-bold">2M+</h3>
+            <p class="mb-0">Happy Customers</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-item p-4 bg-primary bg-opacity-10 rounded-3">
+            <h3 class="display-4 fw-bold">500+</h3>
+            <p class="mb-0">Airlines Partners</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-item p-4 bg-primary text-white rounded-3">
+            <h3 class="display-4 fw-bold">10K+</h3>
+            <p class="mb-0">Destinations</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-item p-4 bg-primary bg-opacity-10 rounded-3">
+            <h3 class="display-4 fw-bold">24/7</h3>
+            <p class="mb-0">Customer Support</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Team -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-5">Meet Our Leadership Team</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="team-member card text-center p-4 h-100">
+            <img src="https://randomuser.me/api/portraits/women/43.jpg" class="rounded-circle mx-auto mb-3" width="150" height="150" alt="Team member">
+            <div class="card-body">
+              <h4 class="card-title">Emily Lawson</h4>
+              <p class="text-primary fw-bold">CEO & Founder</p>
+              <p class="card-text">With 15 years in the travel industry, Priya founded Bookins to solve the pain points she experienced as a frequent traveler.</p>
+              <div class="d-flex justify-content-center gap-3">
+                <a href="#" class="text-dark"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="text-dark"><i class="fab fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="team-member card text-center p-4 h-100">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="rounded-circle mx-auto mb-3" width="150" height="150" alt="Team member">
+            <div class="card-body">
+              <h4 class="card-title">Ryan Mitchel</h4>
+              <p class="text-primary fw-bold">CTO</p>
+              <p class="card-text">Technology visionary who leads our engineering team to build innovative booking solutions that outperform competitors.</p>
+              <div class="d-flex justify-content-center gap-3">
+                <a href="#" class="text-dark"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="text-dark"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="team-member card text-center p-4 h-100">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg" class="rounded-circle mx-auto mb-3" width="150" height="150" alt="Team member">
+            <div class="card-body">
+              <h4 class="card-title">Natalie Quinn</h4>
+              <p class="text-primary fw-bold">COO</p>
+              <p class="card-text">Operations expert who ensures our customers receive flawless service from booking to boarding and beyond.</p>
+              <div class="d-flex justify-content-center gap-3">
+                <a href="#" class="text-dark"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="text-dark"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5">
+        <a href="#" class="btn btn-outline-primary px-4">View Full Team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-5">Our Journey</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">2015 - Foundation</h5>
+              <p class="card-text">BookEase was founded in Mumbai with a small team of 5 people and a vision to simplify flight bookings.</p>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">2017 - First Million</h5>
+              <p class="card-text">We served our one millionth customer and expanded our operations to international markets.</p>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">2019 - Mobile App Launch</h5>
+              <p class="card-text">Launched our award-winning mobile app, making flight bookings even more accessible.</p>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">2021 - Pandemic Response</h5>
+              <p class="card-text">Implemented flexible booking policies to support travelers during challenging times.</p>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">2023 - AI Integration</h5>
+              <p class="card-text">Introduced AI-powered flight recommendations and price prediction tools.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-5 bg-primary text-white">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-5">What Our Customers Say</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="mb-3 text-warning">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p class="card-text">"BookEase saved me over ₹5,000 on my Delhi to Dubai flight. Their price alert feature is amazing!"</p>
+              <div class="d-flex align-items-center mt-3">
+                <img src="https://randomuser.me/api/portraits/men/22.jpg" class="rounded-circle me-3" width="50" height="50" alt="Customer">
+                <div>
+                  <h6 class="mb-0">Dylan Parker</h6>
+                  <small class="text-muted">Frequent Flyer</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="mb-3 text-warning">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p class="card-text">"The customer support team helped me reschedule my flight within minutes when I had an emergency."</p>
+              <div class="d-flex align-items-center mt-3">
+                <img src="https://randomuser.me/api/portraits/women/33.jpg" class="rounded-circle me-3" width="50" height="50" alt="Customer">
+                <div>
+                  <h6 class="mb-0">Chloe Harper</h6>
+                  <small class="text-muted">Business Traveler</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="mb-3 text-warning">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <p class="card-text">"I've used many booking sites, but Bookins' interface is the most intuitive and user-friendly."</p>
+              <div class="d-flex align-items-center mt-3">
+                <img src="https://randomuser.me/api/portraits/men/45.jpg" class="rounded-circle me-3" width="50" height="50" alt="Customer">
+                <div>
+                  <h6 class="mb-0">Tyler Hayes</h6>
+                  <small class="text-muted">Family Traveler</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="card bg-light border-0">
+        <div class="card-body p-5 text-center">
+          <h2 class="fw-bold mb-3">Ready to Book Your Next Adventure?</h2>
+          <p class="lead mb-4">Join millions of travelers who trust Bookins for their flight bookings.</p>
+          <a href="./flights.html" class="btn btn-primary btn-lg px-4 me-2">
+            <i class="fas fa-plane me-2"></i>Search Flights
+          </a>
+          <a href="contact.html" class="btn btn-outline-primary btn-lg px-4">
+            <i class="fas fa-question-circle me-2"></i>Need Help?
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white pt-5 pb-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3 mb-4">
+          <h5 class="fw-bold mb-3">
+            <i class="fas fa-plane me-2"></i>Bookins
+          </h5>
+          <p>Making travel simple, affordable and enjoyable for everyone.</p>
+          <div class="mt-3">
+            <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-white me-2"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5 class="fw-bold mb-3">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+            <li class="mb-2"><a href="about.html" class="text-white text-decoration-none">About Us</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Services</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Careers</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Blog</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5 class="fw-bold mb-3">Support</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Help Center</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Contact Us</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">FAQs</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Cancellation Policy</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5 class="fw-bold mb-3">Contact Us</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> 123 Airport Road, Mumbai</li>
+            <li class="mb-2"><i class="fas fa-phone me-2"></i> +91 9876543210</li>
+            <li class="mb-2"><i class="fas fa-envelope me-2"></i> support@bookins.com</li>
+            <li class="mb-2"><i class="fas fa-clock me-2"></i> Mon-Sun: 24/7</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="row">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="mb-0">&copy; 2025 Bookins. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <p class="mb-0">
+            <img src="https://via.placeholder.com/40x25?text=VISA" alt="Visa" class="me-2">
+            <img src="https://via.placeholder.com/40x25?text=MC" alt="Mastercard" class="me-2">
+            <img src="https://via.placeholder.com/40x25?text=PP" alt="PayPal" class="me-2">
+            <img src="https://via.placeholder.com/40x25?text=UPI" alt="UPI">
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

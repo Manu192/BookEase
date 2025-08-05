@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flight Booking - BookEase App</title>
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .flight-card {
+      transition: all 0.3s ease-in-out;
+      border-radius: 10px;
+      overflow: hidden;
+      border: none;
+    }
+    .flight-card:hover {
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      transform: translateY(-5px);
+    }
+    .flight-header {
+      background-color: #0d6efd;
+      color: white;
+      padding: 10px 15px;
+    }
+    .flight-time {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .flight-duration {
+      position: relative;
+      height: 1px;
+      background-color: #dee2e6;
+      margin: 15px 0;
+    }
+    .flight-duration:before {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background-color: #0d6efd;
+      border-radius: 50%;
+      top: -6px;
+      left: 0;
+    }
+    .flight-duration:after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background-color: #0d6efd;
+      border-radius: 50%;
+      top: -6px;
+      right: 0;
+    }
+    .airline-logo {
+      width: 80px;
+      height: 40px;
+      object-fit: contain;
+    }
+    .deal-card {
+      border-left: 4px solid #0d6efd;
+    }
+    .nav-pills .nav-link.active {
+      background-color: #0d6efd;
+    }
+    .search-tabs .nav-link {
+      color: #495057;
+      font-weight: 500;
+    }
+    .price-badge {
+      font-size: 1.1rem;
+      padding: 5px 15px;
+    }
+    .flight-details-btn {
+      border-radius: 20px;
+    }
+    .popular-routes {
+      background-color: #e9f0ff;
+      border-radius: 10px;
+    }
+    .route-badge {
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .route-badge:hover {
+      background-color: #0d6efd !important;
+      color: white !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="./index.html">
+        <i class="fas fa-plane me-2"></i>BookEase
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="./index.html"><i class="fas fa-home me-1"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#"><i class="fas fa-heart me-1"></i> My Trips</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#"><i class="fas fa-bell me-1"></i> Alerts</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#"><i class="fas fa-user-circle me-1"></i> Account</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="bg-primary text-white py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <h1 class="display-5 fw-bold mb-3">Find Your Perfect Flight</h1>
+          <p class="lead mb-4">Compare prices from 500+ airlines and travel agencies to get the best deals on flights worldwide.</p>
+          <button class="btn btn-light btn-lg px-4 me-2">
+            <i class="fas fa-plane-departure me-2"></i>Book Now
+          </button>
+          <button class="btn btn-outline-light btn-lg px-4">
+            <i class="fas fa-percent me-2"></i>Deals
+          </button>
+        </div>
+        <div class="col-md-6">
+          <img src="https://via.placeholder.com/600x400?text=Flight+Illustration" alt="Flight Illustration" class="img-fluid rounded-3 shadow">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flight Search Form -->
+  <div class="container mt-n5">
+    <div class="card shadow-lg">
+      <div class="card-body p-4">
+        <ul class="nav nav-pills search-tabs mb-4" id="searchTypeTab">
+          <li class="nav-item">
+            <a class="nav-link active" id="round-trip-tab" data-bs-toggle="pill" href="#round-trip">
+              <i class="fas fa-exchange-alt me-1"></i> Round Trip
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="one-way-tab" data-bs-toggle="pill" href="#one-way">
+              <i class="fas fa-arrow-right me-1"></i> One Way
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="multi-city-tab" data-bs-toggle="pill" href="#multi-city">
+              <i class="fas fa-map-marked-alt me-1"></i> Multi-City
+            </a>
+          </li>
+        </ul>
+        
+        <div class="tab-content" id="searchTypeTabContent">
+          <div class="tab-pane fade show active" id="round-trip">
+            <form class="row g-3">
+              <div class="col-md-3">
+                <label for="from" class="form-label">From</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-plane-departure"></i></span>
+                  <input type="text" class="form-control" id="from" placeholder="City or Airport" />
+                </div>
+              </div>
+              <div class="col-md-3">
+                <label for="to" class="form-label">To</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-plane-arrival"></i></span>
+                  <input type="text" class="form-control" id="to" placeholder="City or Airport" />
+                </div>
+              </div>
+              <div class="col-md-2">
+                <label for="departure" class="form-label">Departure</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+                  <input type="date" class="form-control" id="departure" />
+                </div>
+              </div>
+              <div class="col-md-2">
+                <label for="return" class="form-label">Return</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+                  <input type="date" class="form-control" id="return" />
+                </div>
+              </div>
+              <div class="col-md-2">
+                <label for="passengers" class="form-label">Passengers</label>
+                <select class="form-select" id="passengers">
+                  <option value="1">1 Adult</option>
+                  <option value="2" selected>2 Adults</option>
+                  <option value="3">3 Adults</option>
+                  <option value="4">4 Adults</option>
+                  <option value="family">Family (2+2)</option>
+                </select>
+              </div>
+              <div class="col-12 mt-3">
+                <button type="submit" class="btn btn-primary btn-lg px-4">
+                  <i class="fas fa-search me-2"></i>Search Flights
+                </button>
+                <button type="button" class="btn btn-outline-primary btn-lg px-4 ms-2">
+                  <i class="fas fa-sliders-h me-2"></i>Filters
+                </button>
+              </div>
+            </form>
+          </div>
+          
+          <!-- Other tab panes would go here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popular Routes -->
+  <div class="container mt-5">
+    <h3 class="mb-4">Popular Routes</h3>
+    <div class="popular-routes p-4 mb-5">
+      <div class="row g-3">
+        <div class="col-6 col-md-3">
+          <span class="route-badge badge bg-light text-dark d-block p-3">
+            <i class="fas fa-route me-2 text-primary"></i>
+            <strong>Delhi → Mumbai</strong>
+            <small class="d-block text-muted mt-1">From ₹3,499</small>
+          </span>
+        </div>
+        <div class="col-6 col-md-3">
+          <span class="route-badge badge bg-light text-dark d-block p-3">
+            <i class="fas fa-route me-2 text-primary"></i>
+            <strong>Bangalore → Delhi</strong>
+            <small class="d-block text-muted mt-1">From ₹4,299</small>
+          </span>
+        </div>
+        <div class="col-6 col-md-3">
+          <span class="route-badge badge bg-light text-dark d-block p-3">
+            <i class="fas fa-route me-2 text-primary"></i>
+            <strong>Mumbai → Goa</strong>
+            <small class="d-block text-muted mt-1">From ₹2,999</small>
+          </span>
+        </div>
+        <div class="col-6 col-md-3">
+          <span class="route-badge badge bg-light text-dark d-block p-3">
+            <i class="fas fa-route me-2 text-primary"></i>
+            <strong>Hyderabad → Chennai</strong>
+            <small class="d-block text-muted mt-1">From ₹2,799</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Special Deals -->
+  <div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3>Special Deals</h3>
+      <a href="#" class="btn btn-outline-primary">View All Deals</a>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card deal-card h-100">
+          <div class="card-body">
+            <span class="badge bg-danger mb-2">Limited Time</span>
+            <h5 class="card-title">Summer Getaway Sale</h5>
+            <p class="card-text">Up to 30% off on domestic flights. Book by June 30 for travel until September.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="text-muted"><i class="fas fa-clock me-1"></i> 2 days left</span>
+              <button class="btn btn-sm btn-outline-primary">View Offer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-4">
+        <div class="card deal-card h-100">
+          <div class="card-body">
+            <span class="badge bg-success mb-2">New</span>
+            <h5 class="card-title">Student Discount</h5>
+            <p class="card-text">Extra 15% off for students on international flights with valid ID.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="text-muted"><i class="fas fa-user-graduate me-1"></i> Student Only</span>
+              <button class="btn btn-sm btn-outline-primary">View Offer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-4">
+        <div class="card deal-card h-100">
+          <div class="card-body">
+            <span class="badge bg-warning text-dark mb-2">Popular</span>
+            <h5 class="card-title">Last Minute Deals</h5>
+            <p class="card-text">Save up to 40% on flights departing in the next 7 days. Limited seats available!</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="text-muted"><i class="fas fa-bolt me-1"></i> Flash Sale</span>
+              <button class="btn btn-sm btn-outline-primary">View Offer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Available Flights -->
+  <div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3>Available Flights</h3>
+      <div class="dropdown">
+        <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown">
+          <i class="fas fa-sort me-1"></i> Sort By: Price (Low to High)
+        </button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#">Price (Low to High)</a></li>
+          <li><a class="dropdown-item" href="#">Price (High to Low)</a></li>
+          <li><a class="dropdown-item" href="#">Duration (Shortest)</a></li>
+          <li><a class="dropdown-item" href="#">Departure (Earliest)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Flight Card 1 -->
+      <div class="col-md-6">
+        <div class="card flight-card h-100">
+          <div class="flight-header d-flex justify-content-between align-items-center">
+            <div>
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcWVE5KvEfzhkKiMUBvUNG4lDXMLrc9VmOjvuD0opq3cM8hEMgCPY-G5kROQSGjxh-_Pk&usqp=CAU" alt="IndiGo" class="airline-logo">
+            </div>
+            <div>
+              <span class="badge bg-success">Non-stop</span>
+              <span class="badge bg-info text-dark ms-1">Economy</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="row align-items-center mb-3">
+              <div class="col-4 text-center">
+                <div class="flight-time">10:00</div>
+                <div class="text-muted small">DEL</div>
+              </div>
+              <div class="col-4">
+                <div class="flight-duration">
+                  <div class="text-center small mt-2">2h 30m</div>
+                </div>
+              </div>
+              <div class="col-4 text-center">
+                <div class="flight-time">12:30</div>
+                <div class="text-muted small">BOM</div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <span class="badge bg-light text-dark price-badge">₹4,500</span>
+                <small class="text-muted ms-2">per person</small>
+              </div>
+              <div>
+                <button class="btn btn-primary me-2">Book Now</button>
+                <button class="btn btn-outline-secondary flight-details-btn">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flight Card 2 -->
+      <div class="col-md-6">
+        <div class="card flight-card h-100">
+          <div class="flight-header d-flex justify-content-between align-items-center">
+            <div>
+              <img src="data:image/png;base64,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" alt="Air India" class="airline-logo">
+            </div>
+            <div>
+              <span class="badge bg-success">Non-stop</span>
+              <span class="badge bg-info text-dark ms-1">Economy</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="row align-items-center mb-3">
+              <div class="col-4 text-center">
+                <div class="flight-time">18:45</div>
+                <div class="text-muted small">BLR</div>
+              </div>
+              <div class="col-4">
+                <div class="flight-duration">
+                  <div class="text-center small mt-2">2h 30m</div>
+                </div>
+              </div>
+              <div class="col-4 text-center">
+                <div class="flight-time">21:15</div>
+                <div class="text-muted small">CCU</div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <span class="badge bg-light text-dark price-badge">₹5,200</span>
+                <small class="text-muted ms-2">per person</small>
+              </div>
+              <div>
+                <button class="btn btn-primary me-2">Book Now</button>
+                <button class="btn btn-outline-secondary flight-details-btn">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flight Card 3 -->
+      <div class="col-md-6">
+        <div class="card flight-card h-100">
+          <div class="flight-header d-flex justify-content-between align-items-center">
+            <div>
+              <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBw0NDg0NDQ0NDQ0NDQ0NDQ0NDQ8NDQ0NFREWFxURHxUkHSghGRoxGxYfITMnJSs3LzExFx8zODMsNygtLisBCgoKDg0OGhAQFTUfHyUtKystLTAtLS8yKy0vKy0tLS0vKy0tLystKy0tLS4tKy0rLS0tLS0tLS0tLS0vLS0tLf/AABEIALgBEgMBEQACEQEDEQH/xAAbAAEBAQEBAQEBAAAAAAAAAAAABAEFBgMCB//EAD0QAAICAQICCQICCAMJAAAAAAABAgMEBRESIQYTIjEyQVFxsWFyFCMHFUJDUoGRoTQ1kiRTY3R1s8HC8f/EABkBAQEBAQEBAAAAAAAAAAAAAAACAQMEBf/EADQRAQEAAgAEAwUGBAcAAAAAAAABAhEDEiExIkFRBDJhcYFCUpGhscEzYtHhE3KCkqKy8P/aAAwDAQACEQMRAD8A/mB6n0gAADANAAAAAAAAAAAAAAAAAAADANAwABoGAAAAAAA0DFtfhj7L4JTUJSwMaGgAAAAAAAAAADANAAAAAAAAwAAAAAAAAAAAAAAAtq8MfZfBKaiKWAAAAAAAAAAAAAAAAAAAAAAAAYAAAaBgGgYAA0DAAGgYtq8MfZfBKURSwABgGgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAuq8MftXwShCUsAwMA0AAAAYBoGNDQAAAAAAAAAAAAAAAAAAAAAAAAAALavDH7V8EoRFLAMAAaBgAABoGAaAAAAAAAAAAAAAAAAAAAAAAAAAAAC2rwx+1fBKKiKWwAAAAAAAAAA0AAAAbGEmt1GTXqk2jNyeY+mFjyvsjVXs5yfm9oxS5uTfkkubJ4mcwx5sh6TFgoRjXRKnqrd4wqvh29Va8Um/3cPKH1PBnea3LPe55z7H9b94cPVMONXDbXxfh7HJR4+U6rI+KmXpJf3XM9nB4ly8OXefnPWfCiOMJSW8Yya9Um0dbZO4/Jo0AAAAAAAAAAAAAAABbV4Y/avglCIpYAAAAMAAAAADQAAD8z7n7MTuPY52XOuVsnZmSSvxsamnHyepjFSxoyXLhe73+T5XD4cykmp2tts39rQprhlT3TWauKLjKOXRi5cJRffF8PDPb2It4c6zX0uU/XcEeZh02WO7Khuqtq53YV7sxYuC2jGcdnOlLby7tzphxM8ceXh3v11lOvX08svqLrI5LXGnurXGx/q+iqam+HZSd9j7T25bpHKXh9r5dPFb/ANcew5+RlW731ys1Sm6vFtyYO3Kgk1FcuzGKWzfoztjhj4bJjZbJ0n72jj9JHvmXt976lv36mG/9z1+y/wAHH6/rRzT0AAAAAAAAAAAAAAABdV4Y/avglCEpbAAAAAAAAAAABoAD7YmJZfPq6o8Umm3z2jGK75N9yX1ZGfExwm8qPWV1cc61GUbuL9WZMZ17uNk6Leoua83y2fsfMuWsbua9+fjOaDk506qa6m8XGudtuarZ2RnxucL2uUlJbcpI9PDmWeV8dmpjrXxgis1i/ig6pfh4V79VVR2a4L2/afq5b7naez4avNOa3vb3/t9BbpeVVkZNNcsLD/NsXWy6ubbW28pJcW0eSb5I5cbDLh8O2cS9O3X+3UWU4/FRS0muuw6MOt+T6/Lm2l9VCL/qcss9Z34ZXK/TGfrRzekWPJ3W5MXGyi22ShbW94xa5KuXnGSS7n/I7+y5zkmF6WTt+/yHJPUAAAAAAAAAAAAAAAF1Xhj9q+CUVCUtgAAAAAAAAAAA0AB6bErqUKa4bSx7a+JOT4I5eev3Fsv2EvKPc/XmfOzuW7b70v8Atx9Z6/G+XoPthZGTOElcnXlPIsxcebXV/h4Sri7uz5RjCKa+rJ4mHDl8PXHW78evTr62ji9IN1dGuKSx664LFUXvCVDW6s3823zb9eXkev2brhzXvb1+fp9PIc09A/dFk4ThOtyVkZJwcfFx78tvUnKSyzLsPYWN9vqlGuWLXfYq1PeL1OypysjD7I8T2XnI+XNdObrza6/yS9N/O6EmPK6ca5Tri8rI2jOqXZjmYfnbbH9jbyn3v0OuUwlsl8M8/u5emPrvzg89nQqjbZGiTnSptVyfe4/+ffz7z3cO5XCXOavmPgWAAAAAAAAAAAAAALavDH7V8EoqIpYAAwDQMAAAAADQAACnCzZUuS2jZVYkrqbFvXbH6+j9GuaOfE4cz+Fna+g9ZTkcNlEouaVdeBRWrpdZODyrlOcXLz2rio+x8zLDeOUvncrddPdmp+fUcnOwLbqcbqYwcK7M3fe2qtVJ3tKPNrZbR/uenh8XHDPLmvW8vlevT4Dj5WHbTNVTg1OW3Al2lYn3OLXiXsevDiY5480vT9Pn6Ds6JpGTVlY851xUYWRdn51LlUmtnvHi3TW+/ceT2j2jh5cLKS/Lpev5CvGyXCjHe/OimnOW3e3HKsrvlv57wnz9jlnhzZ5fG3H/AIyz8LBzdfzJQtyMatShF2tX2Sk53ZLT5OUv4fSK5e56PZuHLjjnevTp6T5T19aOMesAAAAAAAAAAAAAAALavDH7V8EoqIpYBgAAAAAAAADQAAD8z7n7MTuPVajODnbWsimi2vLw74dbx7OMMWKjttF782fN4UvLLy2yzKdPjkPrTVGbcnTRkSbbl+H0qXafm+sm1Ff0Jyysmua4/PP9pusfSd8MZ8EbqsScnPfButlbVWpLvVsVvRJp+T25kzG8SbuNy/mk1b9L7zWX4kIxW+FGjZLtSw46jVLl4uti+Pn39peZuOdt/ib/ANXLfwvT8GIL7YR6+yzKxf8AAX41VNVVtDW+7ilBxW3afqdscbeWTC+9LbbL+e2uf0j/AMXd9epb93TBs7+y/wAHH6/rRzj0AAAAAAAAAAAAAAABbV4Y+y+CUIilsABgAABoAAAANAAAAF8NbzYpRjlXqKWyXG+SOF9m4Nu7hAo1e+NinZZZfFpxsqusnOFlcltKOzfLl/TkMvZ8LjrGa9LJ2o7MaoWOmcaZZfCtsS5tKvhj+6yPRw79/NI8lyuPNLly/en74/5vyHN1LU5J9XRdN7Tdl2TGThPJyHyc91zUEuUV6Ho4XBmt54/CT0n9fUfGOuZyWyy79vrY5P8Aqy77Nwb9iCK62dkpTnKU5ye8pSe8m/c644zGak1B+CgAAAAAAAAAAAAAAAtq8MftXwShEUtgAAAAAAAAAAA0AAAAY2gPrC+cYzhGcowsSVkYyajNLu3XmTcZbLZ1g+ZQAAAAAAAAAAAAAAAAAAC2rwx9l8EoqIpbAAAAAAAAABget6WdEqsTDwdSwb7MrCzFs52Rgp03d6g9vaS+jg15ojHLd1XLDO23G93G6NaNPUcunEg+BTblda/DRjx52WPy5R9fNpeZVuovLLlm3Z0Povi51WvZFORf1OlY8r8VuMOLJjwXSTly5J9Uu7+Im5WaRlnZcZru/Gi9GKZaddrGfdfXh1XKiunEhCWRfY5KO/FLswju9ufo/puuXXUbln4uWd0tUdBt7Ks1bEb5K61YubVH6yhFQlt7bs3xQ8c9Ho/0a42NLTukk8hPghh1xd0KoTvrqcL+JxTa57JPbfyROfeI4tu8dPIarVpsa08O/Ott4lxRycammHBs92pRsb3325bebLm/N1nN5xa8XRKFFX5udmWNJy/V9FVNFb25x47ec39VFIzxXtE7zvaaVZfRnGuwLtT0vIvtqxZxhl4uXXCGTQnttYpRbjOPPf2T9GjJld6rJnZly5R96ejGn1aPh6tmX53+15FuP1WJXjy4JRnck+01y2q9e9i5XeoXPLm5ZH76P9GdK1ayeLg5mfRl9VK2pZ2PQ6beHvjvCTafP/73C5Wd4zLPLHrY4GBpuOrMmGoZbw/ws3XKuuiWTkXWqUoyhBbqK2cecpNLmu8rfo6W3ym3S0/D0DKtrxoZGrY1l041V35FeJbRGyT2jxQi1JLflyfn5LmT4p1TbnJuyOT0h0a7Tsu7Dv2dlMl2o78FkJJOM19Gn/LmvIqXc2rHKZTcc41QAAAAAAAAAAXVeGP2r4JRUJS2AAAAAAAAAAH9D/RhqNWVXldHs2X+z6hGcsWT5unKS32Xo+ypry4oP+I55zzjhxZZZnPJHqmHPQcC7Dt4VqmqOyu9waf4fTK5uOyf/Ekm/rFc9mhPFdtl58t+UW/oy/yzpX/0tf8AYyxn3jOL72Ln9E9U17T8R3YWO8nT752cVcqPxlKsj2ZNwi+Ovu89k/qblMbeqs5hlet6vVdDs96zfOjU+j+BHG6q2VmbVhTxOo2X+8bfN/SSfn5MnKcvauec5JvHJy+glVUqOlmBiS6+VuPYsGKadmTTB5EYyXq9pQ/1o3LyquJ9m14enR71Ot5VGVjY3X01X5FmPZXCmM5pNuTjsntu+foXv0deaeVe96e1ZGl5FeLpOm0VYnUVShlQ06rOtyZPfi4rZwnv7d/n5o546veuPD1lN5VfoEM39Ra/LNxKsWc8SUocOHTg3XR6uztyrio8t+5uK357bi65ppOWuearn5U8WPRLSHl1ZFtf6wyOGOPfCian1mXs3Jwmmtt+W3pzN+2vr/i3X/uyzo3i4mPiW6p0bosz8+FTrupzb1LJwoy2bcaIwSs7vXnty35oy7t1U5W28ufSOV0F02q7A1jUXi16lq9Fr6vFya+uUVLaUrnT+1Jyc/Lvr2W27NyurJ5K4lssm9RDouXrOTk0KWBTbXG6tz63RsSmmiCkm5db1Uer2Xc+IWY6blMJO/5vr+mv/OrP+Vxv/Y3h9jge48IW7AAAAAAAAAABdV4Y/avglCEpbAAAAAAAAAAD9Qm4tSi3GUWpRlFuMoyT3TT8nuGP3kZFlsnO2yy2bSTnbOVk2l3Ldvcwk02nJtrU4122Vxtjw2xhZKEbI8+zJJ9pc3yfqwabiZd1EuOi66ib5OdFs6Zte6aY0WS91GbrObkR4MjNzMiH8F+VddD/AEuTQ1IyYydokptnXKM65zrnB7xnXJwnF+qkuaDVObq+ZkJRyMzLyIrmo35N10U/XaUmJJGTGTtH7xdcz6IKujOzaa1yVdWXfXWl6cKkkhqehccb5J/xt/5v59/5+3X/AJ1n533c+3/Mabqej8SyLXCNTtsdUG5QqdknVCT33ajvsnzfd6sGm42TbTLjptspns48dVkq58L8t009uX9gWb7v1TmX12O6u66u5uTd1ds4XNt7t8ae73fMaNS9H2zNYzchJZGZl3qLUoq/KutSku5pOT2Y1PRkxk7RNkZFlsnO2yy2bSTnbOVk2l3LdvcNk0+ZrQAAAAAAAAAAuq8MftXwSioSlsABgGgAAAAAANAAAAAAAAAAAAAAAAAAAAAAAAAAABbV4Y+y+CUIilsAAAAAAAAAANAAAAAAAAAAAAAAAAAAAAAAAAAAABbV4Y+y+CUIilsAAANAwAAA0DANAAAAAAAAAAAAAAAAAAAAAAAAAAABdV4Y/avglFQlLYAAAAAAAAAAaAAAAAAAAAAAAAAAAAAAAAAAAAAAC2rwx+1fBKKiKWAAAAMA0AAAAAAAAAAAAAAAAAAAMAAaAAAAAGAaAAAYtq8MftXwSmoilAaAAAAAAAAAAAAAAAAAAAAAAAwDQAGAaAAAAAADANALavDH2XwSiv/Z" alt="Vistara" class="airline-logo">
+            </div>
+            <div>
+              <span class="badge bg-warning text-dark">1 Stop</span>
+              <span class="badge bg-info text-dark ms-1">Premium Economy</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="row align-items-center mb-3">
+              <div class="col-4 text-center">
+                <div class="flight-time">07:15</div>
+                <div class="text-muted small">MAA</div>
+              </div>
+              <div class="col-4">
+                <div class="flight-duration">
+                  <div class="text-center small mt-2">4h 10m</div>
+                  <div class="text-center small text-muted">(via DEL)</div>
+                </div>
+              </div>
+              <div class="col-4 text-center">
+                <div class="flight-time">11:25</div>
+                <div class="text-muted small">DXB</div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <span class="badge bg-light text-dark price-badge">₹12,800</span>
+                <small class="text-muted ms-2">per person</small>
+              </div>
+              <div>
+                <button class="btn btn-primary me-2">Book Now</button>
+                <button class="btn btn-outline-secondary flight-details-btn">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flight Card 4 -->
+      <div class="col-md-6">
+        <div class="card flight-card h-100">
+          <div class="flight-header d-flex justify-content-between align-items-center">
+            <div>
+              <img src="data:image/png;base64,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" alt="SpiceJet" class="airline-logo">
+            </div>
+            <div>
+              <span class="badge bg-success">Non-stop</span>
+              <span class="badge bg-info text-dark ms-1">Business</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="row align-items-center mb-3">
+              <div class="col-4 text-center">
+                <div class="flight-time">14:30</div>
+                <div class="text-muted small">HYD</div>
+              </div>
+              <div class="col-4">
+                <div class="flight-duration">
+                  <div class="text-center small mt-2">1h 55m</div>
+                </div>
+              </div>
+              <div class="col-4 text-center">
+                <div class="flight-time">16:25</div>
+                <div class="text-muted small">GOI</div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <span class="badge bg-light text-dark price-badge">₹7,600</span>
+                <small class="text-muted ms-2">per person</small>
+              </div>
+              <div>
+                <button class="btn btn-primary me-2">Book Now</button>
+                <button class="btn btn-outline-secondary flight-details-btn">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center mt-4">
+      <button class="btn btn-outline-primary px-4">Load More Flights</button>
+    </div>
+  </div>
+
+  <!-- Why Choose Us -->
+  <div class="bg-light mt-5 py-5">
+    <div class="container">
+      <h3 class="text-center mb-5">Why Choose BookEase?</h3>
+      <div class="row g-4">
+        <div class="col-md-3 text-center">
+          <div class="bg-white p-4 rounded-3 h-100">
+            <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+              <i class="fas fa-bolt fa-lg"></i>
+            </div>
+            <h5 class="my-3">Fast Booking</h5>
+            <p class="text-muted">Book your flight in just a few clicks with our intuitive platform.</p>
+          </div>
+        </div>
+        <div class="col-md-3 text-center">
+          <div class="bg-white p-4 rounded-3 h-100">
+            <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+              <i class="fas fa-percentage fa-lg"></i>
+            </div>
+            <h5 class="my-3">Best Prices</h5>
+            <p class="text-muted">We compare prices across 500+ airlines to get you the best deal.</p>
+          </div>
+        </div>
+        <div class="col-md-3 text-center">
+          <div class="bg-white p-4 rounded-3 h-100">
+            <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+              <i class="fas fa-headset fa-lg"></i>
+            </div>
+            <h5 class="my-3">24/7 Support</h5>
+            <p class="text-muted">Our customer support team is available round the clock to assist you.</p>
+          </div>
+        </div>
+        <div class="col-md-3 text-center">
+          <div class="bg-white p-4 rounded-3 h-100">
+            <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+              <i class="fas fa-shield-alt fa-lg"></i>
+            </div>
+            <h5 class="my-3">Secure Payments</h5>
+            <p class="text-muted">Your transactions are protected with industry-leading security.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Newsletter -->
+  <div class="container my-5">
+    <div class="card bg-primary text-white">
+      <div class="card-body p-5">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <h3 class="card-title">Get the Best Deals in Your Inbox</h3>
+            <p class="card-text">Subscribe to our newsletter and receive exclusive flight offers and travel tips.</p>
+          </div>
+          <div class="col-md-6">
+            <form class="row g-2">
+              <div class="col-8">
+                <input type="email" class="form-control form-control-lg" placeholder="Your email address">
+              </div>
+              <div class="col-4">
+                <button type="submit" class="btn btn-light btn-lg w-100">Subscribe</button>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="newsletterCheck">
+                  <label class="form-check-label small" for="newsletterCheck">
+                    I agree to receive promotional emails
+                  </label>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white pt-5 pb-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3 mb-4">
+          <h5 class="fw-bold mb-3">
+            <i class="fas fa-plane me-2"></i>BookEase
+          </h5>
+          <p>Your trusted partner for flight bookings. We make travel simple, affordable and enjoyable.</p>
+          <div class="mt-3">
+            <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-white me-2"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5 class="fw-bold mb-3">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Home</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Flights</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Deals & Offers</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Destinations</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">My Bookings</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5 class="fw-bold mb-3">Support</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Help Center</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Contact Us</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">FAQs</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Cancellation Policy</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5 class="fw-bold mb-3">Contact Us</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> 123 Airport Road, Mumbai</li>
+            <li class="mb-2"><i class="fas fa-phone me-2"></i> +91 9876543210</li>
+            <li class="mb-2"><i class="fas fa-envelope me-2"></i> support@bookease.com</li>
+            <li class="mb-2"><i class="fas fa-clock me-2"></i> Mon-Sun: 24/7</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="row">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="mb-0">&copy; 2025 Bookins. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <p class="mb-0">
+            <img src="https://via.placeholder.com/40x25?text=VISA" alt="Visa" class="me-2">
+            <img src="https://via.placeholder.com/40x25?text=MC" alt="Mastercard" class="me-2">
+            <img src="https://via.placeholder.com/40x25?text=PP" alt="PayPal" class="me-2">
+            <img src="https://via.placeholder.com/40x25?text=UPI" alt="UPI">
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

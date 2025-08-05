@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stays | BookEase</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <style>
+        .hero-section {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945');
+            background-size: cover;
+            background-position: center;
+            height: 350px;
+        }
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+        .search-card {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: -75px;
+        }
+        .property-card {
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .deal-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #feba02;
+            color: #003580;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .filter-card {
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .price-range {
+            width: 100%;
+            margin: 15px 0;
+        }
+        .rating-stars {
+            color: #feba02;
+        }
+        .pagination .page-item.active .page-link {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+        .amenity-check {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">BookEase</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="stays.html">Stays</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./flights.html">Flights</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./contact.html">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="register.html"><button class="btn btn-outline-light me-2">Register</button></a>
+                    <a href="signin.html"><button class="btn btn-light">Sign In</button></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section d-flex align-items-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h1 class="text-white display-4 fw-bold mb-4">Find Your Perfect Stay</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Filters -->
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="search-card shadow">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label for="destination" class="form-label">Destination</label>
+                                <input type="text" class="form-control" id="destination" placeholder="Where are you going?" value="New York">
+                            </div>
+                            <div class="col-md-2">
+                                <label for="check-in" class="form-label">Check-in</label>
+                                <input type="date" class="form-control" id="check-in">
+                            </div>
+                            <div class="col-md-2">
+                                <label for="check-out" class="form-label">Check-out</label>
+                                <input type="date" class="form-control" id="check-out">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="guests" class="form-label">Guests</label>
+                                <select class="form-select" id="guests">
+                                    <option>1 adult</option>
+                                    <option>2 adults</option>
+                                    <option selected>2 adults, 1 child</option>
+                                    <option>2 adults, 2 children</option>
+                                    <option>Family</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button type="submit" class="btn btn-primary w-100">Search</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Filters Column -->
+                <div class="col-md-3">
+                    <div class="filter-card shadow-sm">
+                        <h5 class="mb-4">Filter by:</h5>
+                        
+                        <div class="mb-4">
+                            <h6>Price range</h6>
+                            <input type="range" class="form-range price-range" min="0" max="500" step="10" value="250">
+                            <div class="d-flex justify-content-between">
+                                <span>$0</span>
+                                <span>$250</span>
+                                <span>$500+</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6>Star rating</h6>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rating5" checked>
+                                <label class="form-check-label" for="rating5">
+                                    <span class="rating-stars">★★★★★</span> 5 stars
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rating4" checked>
+                                <label class="form-check-label" for="rating4">
+                                    <span class="rating-stars">★★★★☆</span> 4 stars
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rating3">
+                                <label class="form-check-label" for="rating3">
+                                    <span class="rating-stars">★★★☆☆</span> 3 stars
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6>Property type</h6>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="hotel" checked>
+                                <label class="form-check-label" for="hotel">Hotels</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="apartment" checked>
+                                <label class="form-check-label" for="apartment">Apartments</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="resort">
+                                <label class="form-check-label" for="resort">Resorts</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="villa">
+                                <label class="form-check-label" for="villa">Villas</label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6>Amenities</h6>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="wifi" checked>
+                                <label class="form-check-label" for="wifi">Free WiFi</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="pool">
+                                <label class="form-check-label" for="pool">Swimming Pool</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="parking">
+                                <label class="form-check-label" for="parking">Free Parking</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="breakfast" checked>
+                                <label class="form-check-label" for="breakfast">Breakfast Included</label>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-outline-primary w-100">Apply Filters</button>
+                    </div>
+                </div>
+                
+                <!-- Results Column -->
+                <div class="col-md-9">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4>New York: 124 properties found</h4>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown">
+                                Sort by: Recommended
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Price (low to high)</a></li>
+                                <li><a class="dropdown-item" href="#">Price (high to low)</a></li>
+                                <li><a class="dropdown-item" href="#">Top rated</a></li>
+                                <li><a class="dropdown-item" href="#">Distance from center</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Property Listing 1 -->
+                    <div class="property-card card mb-4">
+                        <div class="row g-0">
+                            <div class="col-md-4 position-relative">
+                                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945" class="img-fluid h-100" alt="Hotel" style="object-fit: cover;">
+                                <div class="deal-badge">25% OFF</div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <h5 class="card-title">Grand Plaza Hotel</h5>
+                                        <div class="text-end">
+                                            <div class="text-success fw-bold">8.9</div>
+                                            <small class="text-muted">Excellent</small>
+                                        </div>
+                                    </div>
+                                    <p class="card-text text-muted mb-2">
+                                        <i class="bi bi-geo-alt"></i> 0.3 miles from Times Square
+                                    </p>
+                                    <p class="card-text mb-3">
+                                        This luxurious hotel in the heart of Manhattan offers spacious rooms with stunning city views, a rooftop pool, and world-class dining.
+                                    </p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="badge bg-light text-dark me-2"><i class="bi bi-wifi"></i> Free WiFi</span>
+                                            <span class="badge bg-light text-dark me-2"><i class="bi bi-cup-hot"></i> Breakfast</span>
+                                            <span class="badge bg-light text-dark"><i class="bi bi-droplet"></i> Pool</span>
+                                        </div>
+                                        <div class="text-end">
+                                            <small class="text-decoration-line-through text-muted d-block">$320</small>
+                                            <h4 class="text-primary mb-0">$240 <small class="text-muted fs-6">/night</small></h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Property Listing 2 -->
+                    <div class="property-card card mb-4">
+                        <div class="row g-0">
+                            <div class="col-md-4 position-relative">
+                                <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb" class="img-fluid h-100" alt="Hotel" style="object-fit: cover;">
+                                <div class="deal-badge">15% OFF</div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <h5 class="card-title">Central Park Suites</h5>
+                                        <div class="text-end">
+                                            <div class="text-success fw-bold">9.1</div>
+                                            <small class="text-muted">Excellent</small>
+                                        </div>
+                                    </div>
+                                    <p class="card-text text-muted mb-2">
+                                        <i class="bi bi-geo-alt"></i> 0.1 miles from Central Park
+                                    </p>
+                                    <p class="card-text mb-3">
+                                        Boutique hotel offering elegant suites with park views, complimentary happy hour, and personalized concierge service.
+                                    </p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="badge bg-light text-dark me-2"><i class="bi bi-wifi"></i> Free WiFi</span>
+                                            <span class="badge bg-light text-dark me-2"><i class="bi bi-cup-hot"></i> Breakfast</span>
+                                            <span class="badge bg-light text-dark"><i class="bi bi-egg-fried"></i> Restaurant</span>
+                                        </div>
+                                        <div class="text-end">
+                                            <small class="text-decoration-line-through text-muted d-block">$280</small>
+                                            <h4 class="text-primary mb-0">$238 <small class="text-muted fs-6">/night</small></h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Property Listing 3 -->
+                    <div class="property-card card mb-4">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa" class="img-fluid h-100" alt="Hotel" style="object-fit: cover;">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <h5 class="card-title">Manhattan Luxury Apartments</h5>
+                                        <div class="text-end">
+                                            <div class="text-success fw-bold">8.5</div>
+                                            <small class="text-muted">Very Good</small>
+                                        </div>
+                                    </div>
+                                    <p class="card-text text-muted mb-2">
+                                        <i class="bi bi-geo-alt"></i> 0.5 miles from Empire State Building
+                                    </p>
+                                    <p class="card-text mb-3">
+                                        Fully furnished apartments with kitchenettes, weekly housekeeping, and 24/7 security in a prime Manhattan location.
+                                    </p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="badge bg-light text-dark me-2"><i class="bi bi-wifi"></i> Free WiFi</span>
+                                            <span class="badge bg-light text-dark me-2"><i class="bi bi-bicycle"></i> Gym</span>
+                                            <span class="badge bg-light text-dark"><i class="bi bi-p-circle"></i> Parking</span>
+                                        </div>
+                                        <div class="text-end">
+                                            <h4 class="text-primary mb-0">$195 <small class="text-muted fs-6">/night</small></h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Property Listing 4 -->
+                    <div class="property-card card mb-4">
+                        <div class="row g-0">
+                            <div class="col-md-4 position-relative">
+                                <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4" class="img-fluid h-100" alt="Hotel" style="object-fit: cover;">
+                                <div class="deal-badge">10% OFF</div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <h5 class="card-title">The Brooklyn Inn</h5>
+                                        <div class="text-end">
+                                            <div class="text-success fw-bold">8.2</div>
+                                            <small class="text-muted">Very Good</small>
+                                        </div>
+                                    </div>
+                                    <p class="card-text text-muted mb-2">
+                                        <i class="bi bi-geo-alt"></i> Brooklyn, 1.2 miles from Manhattan Bridge
+                                    </p>
+                                    <p class="card-text mb-3">
+                                        Charming boutique hotel with a rooftop bar featuring panoramic NYC skyline views and locally-sourced breakfast options.
+                                    </p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="badge bg-light text-dark me-2"><i class="bi bi-wifi"></i> Free WiFi</span>
+                                            <span class="badge bg-light text-dark me-2"><i class="bi bi-cup-hot"></i> Breakfast</span>
+                                            <span class="badge bg-light text-dark"><i class="bi bi-cup-straw"></i> Bar</span>
+                                        </div>
+                                        <div class="text-end">
+                                            <small class="text-decoration-line-through text-muted d-block">$220</small>
+                                            <h4 class="text-primary mb-0">$198 <small class="text-muted fs-6">/night</small></h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center mt-4">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <h2 class="mb-3">Get exclusive deals in your inbox</h2>
+                    <p class="lead mb-4">Subscribe to our newsletter for special offers</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Your email address">
+                        <button class="btn btn-dark" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-dark text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5>BookEase</h5>
+                    <p>Find your perfect stay at the best prices.</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Company</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">About Us</a></li>
+                        <li><a href="#" class="text-white">Careers</a></li>
+                        <li><a href="#" class="text-white">Press</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Help Center</a></li>
+                        <li><a href="#" class="text-white">Contact Us</a></li>
+                        <li><a href="#" class="text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Follow Us</h5>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-2"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-2"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white me-2"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="text-center">
+                <p class="mb-0">© 2023 BookEase. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
